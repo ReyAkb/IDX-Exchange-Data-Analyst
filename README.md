@@ -26,11 +26,11 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 
 ## Tableau dashboards (Weeks 9-10)
 
-**market_analysis** ([Tableau Public link](ADD-LINK-HERE))
+**market_analysis** ([Tableau Public link](https://public.tableau.com/app/profile/oybek.akbarov/viz/market_analysis_17968780478950/MarketAnalysis))
 - Market Analysis: monthly median price, days on market, close-to-list ratio, new listings, closed sales (filter by county, city, zip, property type)
 - County Comparison (my own design): median price by county, bar chart and map
 
-**competitive_analysis** ([Tableau Public link](ADD-LINK-HERE))
+**competitive_analysis** ([Tableau Public link](https://public.tableau.com/app/profile/oybek.akbarov/viz/competitive_analysis_17973095442550/BrokerageMarketShare))
 - Agent & Office Rankings: top 100 agents and offices by volume and units
 - Zip Heat Maps: median price and homes sold by zip code
 - Brokerage Market Share (my own design): treemap and top 5 office trend
