@@ -145,7 +145,7 @@ listing.to_csv(folder + r'\listing_cleaned_with_rates.csv', index=False)
 print("File saved.")
 
 
-# ---------- Summary of Week 4 ----------
+# ---------- Summary of Week 5 ----------
 
 # Method
 # - Loaded the listing Residential data with the mortgage rate (Week 3).
