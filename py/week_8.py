@@ -30,3 +30,16 @@ listing_tableau['PostalCode'] = listing_tableau['PostalCode'].str[:5]
 
 listing_tableau.to_csv(folder + r'\listing_for_tableau.csv', index=False)
 print("Listing for Tableau:", listing_tableau.shape)
+
+sold = pd.read_csv(folder + r'\sold_for_tableau.csv', low_memory=False)
+listing = pd.read_csv(folder + r'\listing_for_tableau.csv', low_memory=False)
+
+sold['RecordType'] = 'Sold'
+listing['RecordType'] = 'Listing'
+
+listing = listing.rename(columns={'ListingContractDate': 'ListingDate'})
+listing['any_outlier_flag'] = True
+
+both = pd.concat([sold, listing], ignore_index=True)
+both.to_csv(folder + r'\market_for_tableau.csv', index=False)
+print(both['RecordType'].value_counts())
