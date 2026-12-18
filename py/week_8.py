@@ -98,5 +98,3 @@ print("Matches the Week 7 filtered rows:", len(competitive) == 389484)
 # - Some source files are smaller than the normal months (Listing 202401, 202403, 202601 and
 #   Sold 202601). The raw files on the FTP server are the same, so this is a source data issue.
 #   The charts for those months are lower because of missing data, not because of the market.
-# - The data files and the Tableau workbooks (.twbx) are not uploaded to GitHub, because the MLS
-#   data is confidential.
