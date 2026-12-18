@@ -36,7 +36,7 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 - Zip Heat Maps: median price and homes sold by zip code
 - Brokerage Market Share (my own design): treemap and top 5 office trend
 
-![Market Analysis](images/market_analysis.png)
+![Market Analysis](images/Market%20Analysis.png)
 
 ## Orange County market intelligence report (Weeks 11-12)
 
