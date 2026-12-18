@@ -1,12 +1,12 @@
 # IDX Exchange Data Analyst Internship
 
-My work for the IDX Exchange MLS Analytics internship. I cleaned and analyzed California MLS data (CRMLS sold and listing data, January 2024 to April 2026) with Python, then built Tableau dashboards and a market report.
+I used Python to clean and analyze California MLS data (CRMLS sold and listing sales, Jan 2024 to Apr 2026). Then I made Tableau dashboards and a market report from the results.
 
 ## Tools
 Python (pandas, geopandas), Tableau Public
 
 ## Data
-The data comes from the CRMLS monthly sold and listing files. It is confidential and for program use only, so **no data files or Tableau workbooks are in this repo**. Only the code, the summaries, and dashboard screenshots are here.
+The data comes from CRMLS (provided through the IDX Exchange program) and is for program use only. No data files or Tableau workbooks are included in this repo, only the code, summaries, and screenshots.
 
 ## Python scripts (`py/`)
 
