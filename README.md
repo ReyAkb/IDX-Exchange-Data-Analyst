@@ -37,16 +37,18 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 
 ![Market Analysis](images/market_analysis.png)
 
-## Orange County report (Weeks 11-12)
+Orange County market intelligence report (Weeks 11-12)
+
+The 1-page report is in the report/ folder: Market Intelligence Report on Orange County.pdf
 
 Main findings:
-- The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
-- Price per square foot grew slower, about 11%.
-- Homes sell at about 98-100% of the list price.
-- New listings are higher than closed sales, so buyers have more choice.
-- First Team Real Estate and Coldwell Banker Realty lead the county.
 
-## Data notes
-- Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
-- Sales above about $3.5M were removed as outliers, so luxury volume is understated.
-- Some offices appear under more than one spelling in the MLS data.
+The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
+Price per square foot grew slower, about 11%.
+Homes sell at about 98-100% of the list price.
+New listings are higher than closed sales, so buyers have more choice.
+First Team Real Estate and Coldwell Banker Realty lead the county.
+Data notes
+Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
+Sales above about $3.5M were removed as outliers, so luxury volume is understated.
+Some offices appear under more than one spelling in the MLS data.
