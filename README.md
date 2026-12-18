@@ -20,7 +20,8 @@ The data comes from the CRMLS monthly sold and listing files. It is confidential
 | 6 | `week_6.py` | Adds price ratio, price per sqft, date metrics, and school districts |
 | 7 | `week_7.py` | Flags outliers with the IQR method (multiplier 3.0) |
 | 8 | `week_8.py` | Prepares slim files for Tableau |
-| 11-12 | `week_11_12.py` | Pulls the numbers for the Orange County report |
+| 11 | `week_11.py` | Orange County report numbers: market overview, pricing, activity, volume |
+| 12 | `week_12.py` | Orange County report numbers: top offices and agents, key takeaways |
 
 Each script has a "Summary of Week X" at the bottom with the method, row counts, and notes.
 
@@ -37,18 +38,18 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 
 ![Market Analysis](images/market_analysis.png)
 
-Orange County market intelligence report (Weeks 11-12)
+## Orange County market intelligence report (Weeks 11-12)
 
-The 1-page report is in the report/ folder: Market Intelligence Report on Orange County.pdf
+The 1-page report is in the `report/` folder: [Market Intelligence Report on Orange County.pdf](report/Market Intelligence Report on Orange County.pdf)
 
 Main findings:
+- The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
+- Price per square foot grew slower, about 11%.
+- Homes sell at about 98-100% of the list price.
+- New listings are higher than closed sales, so buyers have more choice.
+- First Team Real Estate and Coldwell Banker Realty lead the county.
 
-The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
-Price per square foot grew slower, about 11%.
-Homes sell at about 98-100% of the list price.
-New listings are higher than closed sales, so buyers have more choice.
-First Team Real Estate and Coldwell Banker Realty lead the county.
-Data notes
-Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
-Sales above about $3.5M were removed as outliers, so luxury volume is understated.
-Some offices appear under more than one spelling in the MLS data.
+## Data notes
+- Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
+- Sales above about $3.5M were removed as outliers, so luxury volume is understated.
+- Some offices appear under more than one spelling in the MLS data.
