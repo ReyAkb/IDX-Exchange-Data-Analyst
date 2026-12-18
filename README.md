@@ -1,1 +1,52 @@
-# IDX-Exchange-Data-Analyst
+# IDX Exchange Data Analyst Internship
+
+My work for the IDX Exchange MLS Analytics internship. I cleaned and analyzed California MLS data (CRMLS sold and listing data, January 2024 to April 2026) with Python, then built Tableau dashboards and a market report.
+
+## Tools
+Python (pandas, geopandas), Tableau Public
+
+## Data
+The data comes from the CRMLS monthly sold and listing files. It is confidential and for program use only, so **no data files or Tableau workbooks are in this repo**. Only the code, the summaries, and dashboard screenshots are here.
+
+## Python scripts (`py/`)
+
+| Week | Script | What it does |
+|---|---|---|
+| 1 | `week_1.py` | Combines the monthly sold and listing files, keeps Residential only |
+| 2 | `week_2.py` | Checks the structure, missing values, and numeric fields |
+| 3 | `week_3.py` | Adds the monthly 30-year mortgage rate from FRED |
+| 4 | `week_4.py` | Cleans the sold data (dates, invalid values, date and location flags) |
+| 5 | `week_5.py` | Cleans the listing data the same way |
+| 6 | `week_6.py` | Adds price ratio, price per sqft, date metrics, and school districts |
+| 7 | `week_7.py` | Flags outliers with the IQR method (multiplier 3.0) |
+| 8 | `week_8.py` | Prepares slim files for Tableau |
+| 11-12 | `week_11_12.py` | Pulls the numbers for the Orange County report |
+
+Each script has a "Summary of Week X" at the bottom with the method, row counts, and notes.
+
+## Tableau dashboards (Weeks 9-10)
+
+**market_analysis** ([Tableau Public link](ADD-LINK-HERE))
+- Market Analysis: monthly median price, days on market, close-to-list ratio, new listings, closed sales (filter by county, city, zip, property type)
+- County Comparison (my own design): median price by county, bar chart and map
+
+**competitive_analysis** ([Tableau Public link](ADD-LINK-HERE))
+- Agent & Office Rankings: top 100 agents and offices by volume and units
+- Zip Heat Maps: median price and homes sold by zip code
+- Brokerage Market Share (my own design): treemap and top 5 office trend
+
+![Market Analysis](images/market_analysis.png)
+
+## Orange County report (Weeks 11-12)
+
+Main findings:
+- The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
+- Price per square foot grew slower, about 11%.
+- Homes sell at about 98-100% of the list price.
+- New listings are higher than closed sales, so buyers have more choice.
+- First Team Real Estate and Coldwell Banker Realty lead the county.
+
+## Data notes
+- Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
+- Sales above about $3.5M were removed as outliers, so luxury volume is understated.
+- Some offices appear under more than one spelling in the MLS data.
