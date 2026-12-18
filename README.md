@@ -45,7 +45,7 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 
 ![Brokerage Market Share](images/Brokerage%20Market%20Share.png)
 
-## Orange County market intelligence report (Weeks 11-12)
+## Orange County Market Intelligence Report (Weeks 11-12)
 
 The 1-page report is in the `report/` folder: [Market Intelligence Report on Orange County.pdf](report/Market%20Intelligence%20Report%20on%20Orange%20County.pdf)
 
@@ -55,6 +55,9 @@ Main findings:
 - Homes sell at about 98-100% of the list price.
 - New listings are higher than closed sales, so buyers have more choice.
 - First Team Real Estate and Coldwell Banker Realty lead the county.
+
+## Presentation (Weeks 11-12)
+I gave a 5-minute live presentation walking through the Tableau dashboards and the Orange County findings.
 
 ## Data notes
 - Some monthly source files are incomplete (Listing 2024-01, 2024-03, 2026-01 and Sold 2026-01), so those months look low.
