@@ -1,90 +1,139 @@
 import pandas as pd
 
-sold = pd.read_csv(r'C:\Users\oybek\Downloads\IDX\csv\sold_with_rates.csv', low_memory=False)
 
+# ---------- Settings ----------
+
+folder = r'C:\Users\oybek\Downloads\IDX\csv'   # folder with the CSV files
+
+# Core columns are kept even if many values are missing (the handbook says to do this)
+core_columns = ['ClosePrice', 'CloseDate', 'PurchaseContractDate', 'ContractStatusChangeDate',
+                'ListingContractDate', 'ListPrice', 'LivingArea', 'Latitude', 'Longitude']
+
+
+# ---------- Load the data ----------
+
+# Sold Residential data with the mortgage rate (Week 3)
+sold = pd.read_csv(folder + r'\sold_with_rates.csv', low_memory=False)
 rows_start = len(sold)
+print("Rows loaded:", rows_start)   # should be 414,054
 
-# Convert data columns to datetime
-data_columns = ['CloseDate', 'PurchaseContractDate', 'ListingContractDate', 'ContractStatusChangeDate']
+# Check for repeated column names (they show up as .1)
+print("Duplicate (.1) columns in sold:", [c for c in sold.columns if c.endswith('.1')])   # should be []
 
-for col in data_columns:
+
+# ---------- Convert date columns ----------
+
+date_columns = ['CloseDate', 'PurchaseContractDate', 'ListingContractDate', 'ContractStatusChangeDate']
+
+for col in date_columns:
     sold[col] = pd.to_datetime(sold[col], errors='coerce')
-print("\nData types after conversion:\n", sold[data_columns].dtypes)
-print("\nMissing dates after conversion:\n", sold[data_columns].isnull().sum())
 
-# Drop columns with more than 90% missing values
-missing_threshold = sold.isnull().mean() *100
-drop_columns = missing_threshold[missing_threshold > 90].index.tolist()
-print(f"\nColumns to drop (more than 90% missing): {drop_columns}")
+print("\nData types after conversion:\n", sold[date_columns].dtypes)
+print("\nMissing dates after conversion:\n", sold[date_columns].isnull().sum())
+
+
+# ---------- Drop columns that are more than 90% missing ----------
+
+missing_percent = sold.isnull().mean() * 100
+drop_columns = missing_percent[missing_percent > 90].index.tolist()
+drop_columns = [c for c in drop_columns if c not in core_columns]
+
+print("\nColumns to drop (more than 90% missing):", len(drop_columns))
+print(drop_columns)
+
 sold = sold.drop(columns=drop_columns)
 
-# Check if numeric columns are numbers
+
+# ---------- Convert numeric columns ----------
+
 numeric_columns = ['ClosePrice', 'ListPrice', 'OriginalListPrice', 'LivingArea', 'LotSizeAcres',
-            'BedroomsTotal', 'BathroomsTotalInteger', 'DaysOnMarket', 'YearBuilt']
+                   'BedroomsTotal', 'BathroomsTotalInteger', 'DaysOnMarket', 'YearBuilt']
 
 for col in numeric_columns:
     sold[col] = pd.to_numeric(sold[col], errors='coerce')
+
 print("\nData types after numeric conversion:\n", sold[numeric_columns].dtypes)
 
-# Count invalid values for each numeric column
-print("\nClosePrice invalid values:", (sold['ClosePrice'] <= 0).sum())
-print("LivingArea invalid values:", (sold['LivingArea'] <= 0).sum())
-print("DaysOnMarket invalid values:", (sold['DaysOnMarket'] < 0).sum())
-print("BedroomsTotal invalid values:", (sold['BedroomsTotal'] < 0).sum())
-print("BathroomsTotalInteger invalid values:", (sold['BathroomsTotalInteger'] < 0).sum())
 
-# Mark the invalid rows for removal
-invalid_rows = (sold['ClosePrice'] <= 0) | (sold['LivingArea'] <= 0) | (sold['DaysOnMarket'] < 0) | \
-               (sold['BedroomsTotal'] < 0) | (sold['BathroomsTotalInteger'] < 0)
-print(f"\nInvalid rows to remove: {invalid_rows.sum()}")
+# ---------- Invalid numeric values ----------
 
-# Remove invalid rows
+# Count each problem first
+print("\nClosePrice <= 0:", (sold['ClosePrice'] <= 0).sum())
+print("LivingArea <= 0:", (sold['LivingArea'] <= 0).sum())
+print("DaysOnMarket < 0:", (sold['DaysOnMarket'] < 0).sum())
+print("BedroomsTotal < 0:", (sold['BedroomsTotal'] < 0).sum())
+print("BathroomsTotalInteger < 0:", (sold['BathroomsTotalInteger'] < 0).sum())
+
+# These values cannot be real, so the rows are removed
+invalid_rows = ((sold['ClosePrice'] <= 0) | (sold['LivingArea'] <= 0) | (sold['DaysOnMarket'] < 0) |
+                (sold['BedroomsTotal'] < 0) | (sold['BathroomsTotalInteger'] < 0))
+print("\nInvalid rows to remove:", invalid_rows.sum())
+
 sold = sold[~invalid_rows].copy()
-print(f"\nRows remaining after removing invalid values: {len(sold)}")
+print("Rows remaining after removing invalid values:", len(sold))
 
-# Validate the logical order of data fields
+
+# ---------- Date order flags (flagged only, not removed) ----------
+
+# If a date is missing, the comparison is False, so the row is not flagged
 sold['listing_after_close_flag'] = sold['ListingContractDate'] > sold['CloseDate']
 sold['purchase_after_close_flag'] = sold['PurchaseContractDate'] > sold['CloseDate']
-sold['negative_timeline_flag'] = (sold['ListingContractDate'] > sold['PurchaseContractDate']) | \
-                                 (sold['PurchaseContractDate'] > sold['CloseDate']) | (sold['ListingContractDate'] > sold['CloseDate']) # True if any of the dates are out of order
 
-print("Listing after close count:", sold['listing_after_close_flag'].sum())
-print("Purchase after close count:", sold['purchase_after_close_flag'].sum())
-print("Negative timeline count:", sold['negative_timeline_flag'].sum())
+# True if any date is out of order (listing -> purchase -> close)
+sold['negative_timeline_flag'] = ((sold['ListingContractDate'] > sold['PurchaseContractDate']) |
+                                  (sold['PurchaseContractDate'] > sold['CloseDate']) |
+                                  (sold['ListingContractDate'] > sold['CloseDate']))
 
-# Check for invalid latitude and longitude values
+print("\nListing after close:", sold['listing_after_close_flag'].sum())
+print("Purchase after close:", sold['purchase_after_close_flag'].sum())
+print("Negative timeline:", sold['negative_timeline_flag'].sum())
+
+
+# ---------- Geographic flags (flagged only, not removed) ----------
+
 sold['missing_coordinates_flag'] = sold['Latitude'].isnull() | sold['Longitude'].isnull()
 sold['zero_coordinates_flag'] = (sold['Latitude'] == 0) | (sold['Longitude'] == 0)
-sold['positive_longitude_flag'] = sold['Longitude'] > 0  # Longitude should be negative in the US
+sold['positive_longitude_flag'] = sold['Longitude'] > 0   # longitude should be negative in California
 
-# Out of state flag
-has_coordinates = ~(sold['missing_coordinates_flag'])
+# Out of state flag: the state is not CA OR the coordinates are outside the California box
+has_coordinates = ~sold['missing_coordinates_flag']
 state_not_ca = sold['StateOrProvince'] != 'CA'
 state_missing = sold['StateOrProvince'].isnull()
-outside_california = has_coordinates & ((sold['Longitude'] > -114.1312) | (sold['Longitude'] < -124.4096) | (sold['Latitude'] < 32.5343) | (sold['Latitude'] > 42.0095))
+outside_california = has_coordinates & ((sold['Longitude'] > -114.1312) | (sold['Longitude'] < -124.4096) |
+                                        (sold['Latitude'] < 32.5343) | (sold['Latitude'] > 42.0095))
 sold['out_of_state_flag'] = outside_california | state_not_ca
 
-# Geographic validation
 print("\nGeographic validation counts:")
 print("Missing coordinates:", sold['missing_coordinates_flag'].sum())
 print("Zero coordinates:", sold['zero_coordinates_flag'].sum())
 print("Positive longitude:", sold['positive_longitude_flag'].sum())
 print("Out of state:", sold['out_of_state_flag'].sum())
 
-# Out of state breakdown
 print("\nOut of state breakdown:")
 print("State is not CA:", state_not_ca.sum())
 print("  - state is missing:", state_missing.sum())
 print("  - state is another value:", (state_not_ca & ~state_missing).sum())
 print("Coordinates outside the California box:", outside_california.sum())
 print("In both groups:", (state_not_ca & outside_california).sum())
-print("Total flagged (out_of_state_flag):", sold['out_of_state_flag'].sum())
 
 print("\nTop state values:\n", sold['StateOrProvince'].value_counts(dropna=False).head())
 
-print(f"\nInitial sold dataset rows: {rows_start}")
-print(f"\nFinal sold dataset rows after all cleaning: {len(sold)}")
-sold.to_csv(r'C:\Users\oybek\Downloads\IDX\csv\sold_cleaned_with_rates.csv', index=False)
+
+# ---------- Save ----------
+
+print("\nRows: start =", rows_start, "| final =", len(sold))
+
+sold.to_csv(folder + r'\sold_cleaned_with_rates.csv', index=False)
+
+
+# ---------- Summary of Week 4 ----------
+
+# Method
+# - Loaded the sold Residential data with the mortgage rate (Week 3).
+# - Converted the four date columns to datetime and the numeric columns to numbers.
+# - Dropped columns that were more than 90% missing (core columns are always kept).
+# - Removed rows with invalid values. Date and coordinate problems were only flagged, not removed.
+# - Checked sold for repeated column names (.1). None found.
 
 # Row counts
 # - Started with 414,054 rows.
@@ -93,7 +142,7 @@ sold.to_csv(r'C:\Users\oybek\Downloads\IDX\csv\sold_cleaned_with_rates.csv', ind
 # - No row had a negative number of bedrooms or bathrooms.
 
 # Columns
-# - Dropped 15 columns that were more than 90% empty.
+# - Dropped 15 columns that were more than 90% empty (the same ones found in Week 2).
 
 # Missing dates
 # - PurchaseContractDate: 194 missing
@@ -101,14 +150,14 @@ sold.to_csv(r'C:\Users\oybek\Downloads\IDX\csv\sold_cleaned_with_rates.csv', ind
 # - ContractStatusChangeDate: 594 missing
 # - CloseDate: none missing
 
-# Date order checks (I only flagged these rows, I did not delete them)
+# Date order checks (flagged only, not deleted)
 # - listing_after_close_flag: 61 rows
 # - purchase_after_close_flag: 239 rows
 # - negative_timeline_flag: 506 rows
-#   This flag is True when the dates are in the wrong order
-#   (listing -> purchase -> close). If a date is missing, the row is not flagged.
+#   This flag is True when the dates are in the wrong order (listing -> purchase -> close).
+#   If a date is missing, the row is not flagged.
 
-# Coordinate checks (also only flagged, not deleted)
+# Coordinate checks (flagged only, not deleted)
 # - Missing latitude or longitude: 4,102 rows
 # - Latitude or longitude equal to 0: 27 rows
 # - Positive longitude: 31 rows
