@@ -135,7 +135,7 @@ sold_filtered.to_csv(r'C:\Users\oybek\Downloads\IDX\csv\sold_filtered.csv', inde
 comparison.round(2).to_csv(r'C:\Users\oybek\Downloads\IDX\csv\before_after_comparison.csv')
 
 
-# ---------- Summary ----------
+# ---------- Summary of Week 7 ----------
 
 # Method
 # - IQR method with a multiplier of 3.0: lower = Q1 - 3 * IQR, upper = Q3 + 3 * IQR, calculated once on
@@ -176,15 +176,3 @@ comparison.round(2).to_csv(r'C:\Users\oybek\Downloads\IDX\csv\before_after_compa
 # - Home prices and days on market are skewed to the right, so IQR also flags real expensive or
 #   slow sales. This is why I did not use 1.5.
 # - price_ratio_outlier_flag marks 10,760 rows, but they are not removed from the filtered dataset.
-
-# Saved files
-# - sold_flagged_week7.csv: full dataset (413,855 rows) with all flag columns, no rows removed.
-#   New flag columns: bad_close_price_flag, bad_price_ratio_flag, bad_living_area_flag,
-#   one IQR flag for each of ClosePrice, LivingArea, DaysOnMarket, price_per_sqft and price_ratio,
-#   and any_outlier_flag (decides which rows are removed in the filtered dataset).
-# - sold_filtered_week7.csv: analysis dataset (389,484 rows) without the rows where any_outlier_flag is True.
-#   Same columns as the flagged file.
-# - week7_before_after_comparison.csv: row counts, medians and means before and after filtering.
-# - In both datasets, price_ratio and price_per_sqft are blank for rows with a bad ClosePrice,
-#   bad price_ratio or bad LivingArea. The original values are still in the week 6 file
-#   (sold_cleaned_with_rates_and_metrics.csv), which was not changed.
