@@ -40,7 +40,7 @@ Each script has a "Summary of Week X" at the bottom with the method, row counts,
 
 ## Orange County market intelligence report (Weeks 11-12)
 
-The 1-page report is in the `report/` folder: [Market Intelligence Report on Orange County.pdf](report/Market Intelligence Report on Orange County.pdf)
+The 1-page report is in the `report/` folder: [Market Intelligence Report on Orange County.pdf](report/Market%20Intelligence%20Report%20on%20Orange%20County.pdf)
 
 Main findings:
 - The median price rose from $1.0M (Jan 2024) to $1.19M (Apr 2026), about 19%.
